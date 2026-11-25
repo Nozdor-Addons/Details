@@ -864,7 +864,7 @@ function parser:spell_dmg(token, time, who_serial, who_name, who_flags, alvo_ser
 		this_event[5] = _UnitHealth(alvo_name) --> current unit heal
 		this_event[6] = who_name --> source name
 		this_event[7] = absorbed
-		this_event[8] = spelltype or school
+		this_event[8] = school or spelltype
 		this_event[9] = false
 		this_event[10] = overkill
 
@@ -958,7 +958,7 @@ function parser:spell_dmg(token, time, who_serial, who_name, who_flags, alvo_ser
 				this_event[5] = _UnitHealth(alvo_name) --> current unit heal
 				this_event[6] = who_name --> source name
 				this_event[7] = absorbed
-				this_event[8] = spelltype or school
+				this_event[8] = school or spelltype
 				this_event[9] = true
 				this_event[10] = overkill
 				i = i + 1
@@ -1058,9 +1058,9 @@ function parser:spell_dmg(token, time, who_serial, who_name, who_flags, alvo_ser
 		local spell = este_jogador.spells._ActorTable[spellid]
 		if(not spell) then
 			spell = este_jogador.spells:PegaHabilidade(spellid, true, token)
-			spell.spellschool = spelltype or school
+			spell.spellschool = school or spelltype
 			if spellname and (_current_combat.is_boss and who_flags and _bit_band(who_flags, OBJECT_TYPE_ENEMY) ~= 0) then
-				_detalhes.spell_school_cache[spellname] = spelltype or school
+				_detalhes.spell_school_cache[spellname] = school or spelltype
 			end
 		end
 
@@ -1199,11 +1199,11 @@ function parser:missed(token, time, who_serial, who_name, who_flags, alvo_serial
 			if _detalhes.NozdorCustom.MurazondDmgSkip and alvo_name == "Мурозонд" then
 				-- indexformurzik = indexformurzik + 1
 				-- if indexformurzik < 20 then
-					-- print("RANGE_DAMAGE", time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, 1, nil, nil, nil, false, false, false, false)
+					-- print("RANGE_DAMAGE", time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, spelltype, nil, nil, nil, false, false, false, false)
 				-- end
 				return
 			end
-			return parser:range("RANGE_DAMAGE", time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, 1, nil, nil, nil, false, false, false, false)
+			return parser:range("RANGE_DAMAGE", time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, spelltype, nil, nil, nil, false, false, false, false)
 
 		else
 
@@ -1211,11 +1211,11 @@ function parser:missed(token, time, who_serial, who_name, who_flags, alvo_serial
 			if _detalhes.NozdorCustom.MurazondDmgSkip and alvo_name == "Мурозонд" then
 				-- indexformurzik = indexformurzik + 1
 				-- if indexformurzik < 20 then
-					-- print(token, time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, 1, nil, nil, nil, false, false, false, false)
+					-- print(token, time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, spelltype, nil, nil, nil, false, false, false, false)
 				-- end
 				return
 			end
-			return parser:spell_dmg(token, time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, 1, nil, nil, nil, false, false, false, false)
+			return parser:spell_dmg(token, time, who_serial, who_name, who_flags, alvo_serial, alvo_name, alvo_flags, spellid, spellname, spelltype, amountMissed, -1, spelltype, nil, nil, nil, false, false, false, false)
 
 		end
 		--> It is non deterministic whether the 'SPELL_DAMAGE' or the 'SPELL_MISSED' log appears first. We handle both cases.
