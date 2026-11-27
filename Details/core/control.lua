@@ -244,6 +244,97 @@ function _detalhes:ReadBossFrames()
 	end
 end
 
+-- Боссы, которых нет в таблицах рейдов (Осада Даларана, подземелья с ключом): без них бой
+-- считался мусором и удалялся автоочисткой (feedback #1564). Босс — рамка boss1-4,
+-- враждебный юнит с классификацией "worldboss" или npcID из LibBossIDs.
+local LibBossIDs = LibStub("LibBossIDs-1.0", true)
+local seen_boss_npcs = {}
+
+local is_boss_npc = function(npcID)
+	return seen_boss_npcs[npcID] or (LibBossIDs and LibBossIDs.BossIDs[npcID])
+end
+
+local boss_unit_npc = function(unit, isBossFrame)
+	if not _UnitExists(unit) or UnitPlayerControlled(unit) or not UnitCanAttack("player", unit) then
+		return
+	end
+	if not isBossFrame and not UnitAffectingCombat(unit) then
+		return
+	end
+
+	local guid = _UnitGUID(unit)
+	local npcID = guid and _detalhes:GetNpcIdFromGuid(guid)
+	if not npcID or npcID == 0 then
+		return
+	end
+
+	if isBossFrame or UnitClassification(unit) == "worldboss" then
+		seen_boss_npcs[npcID] = true
+	end
+
+	if is_boss_npc(npcID) then
+		return npcID, _UnitName(unit)
+	end
+end
+
+function _detalhes:FindUnregisteredBoss(scanActors)
+	local combat = _detalhes.tabela_vigente
+	if not combat or combat.is_boss or not IsInInstance() then
+		return
+	end
+
+	local ZoneName, InstanceType = _GetInstanceInfo()
+	if InstanceType ~= "party" and InstanceType ~= "raid" then
+		return
+	end
+
+	local npcID, name
+	for i = 1, 4 do
+		npcID, name = boss_unit_npc("boss" .. i, true)
+		if npcID then
+			break
+		end
+	end
+
+	if not npcID then
+		npcID, name = boss_unit_npc("target")
+	end
+	if not npcID then
+		npcID, name = boss_unit_npc("focus")
+	end
+	if not npcID then
+		local raidMembers = GetNumRaidMembers()
+		local prefix = raidMembers > 0 and "raid" or "party"
+		for i = 1, raidMembers > 0 and raidMembers or GetNumPartyMembers() do
+			npcID, name = boss_unit_npc(prefix .. i .. "target")
+			if npcID then
+				break
+			end
+		end
+	end
+
+	if not npcID and scanActors then
+		local ActorsContainer = combat[class_type_dano]._ActorTable
+		for _, Actor in _ipairs(ActorsContainer or {}) do
+			if not Actor.grupo and not Actor.owner and Actor.serial then
+				local actorNpcID = _detalhes:GetNpcIdFromGuid(Actor.serial)
+				if actorNpcID and actorNpcID ~= 0 and is_boss_npc(actorNpcID) then
+					Actor.boss = true
+					npcID, name = actorNpcID, Actor.nome
+					break
+				end
+			end
+		end
+	end
+
+	if npcID then
+		local boss = boss_found(0, name, ZoneName, _GetCurrentMapAreaID(), _GetInstanceDifficulty(), npcID)
+		if boss then
+			boss.unregistered_npc = npcID
+		end
+	end
+end
+
 --try to get the encounter name after the encounter(can be called during the combat as well)
 function _detalhes:FindBoss(noJournalSearch)
 	if _detalhes.encounter_table.name then
@@ -555,6 +646,21 @@ function _detalhes:SairDoCombate(bossKilled, from_encounter_end)
 				if BossIndex then
 					boss_found(BossIndex, _detalhes:GetBossName(ZoneMapID, BossIndex), ZoneName, ZoneMapID, DifficultyID)
 				end
+			end
+		end
+
+		if not _detalhes.tabela_vigente.is_boss then
+			_detalhes:FindUnregisteredBoss(true)
+		end
+	end
+
+	--> босс вне таблиц рейдов: ENCOUNTER_END нет, победа — его смерть в этом бою
+	local unregisteredBoss = _detalhes.tabela_vigente.is_boss
+	if not bossKilled and unregisteredBoss and unregisteredBoss.unregistered_npc then
+		for _, npcID in _ipairs(_detalhes.cache_dead_npc) do
+			if npcID == unregisteredBoss.unregistered_npc then
+				bossKilled = true
+				break
 			end
 		end
 	end

@@ -884,6 +884,7 @@ function _detalhes:EstaEmCombate()
 	_detalhes:TimeDataTick()
 	_detalhes:BrokerTick()
 	_detalhes:HealthTick()
+	_detalhes:FindUnregisteredBoss()
 	if (_detalhes.zone_type == "pvp" and _detalhes.use_battleground_server_parser) or _detalhes.zone_type == "arena" or _InCombatLockdown() then
 		return true
 	elseif _UnitAffectingCombat("player") then
