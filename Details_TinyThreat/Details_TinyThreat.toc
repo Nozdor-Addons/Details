@@ -6,6 +6,7 @@
 ## RequiredDeps: Details
 ## OptionalDeps: Ace3
 ## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 #@no-lib-strip@
 embeds.xml
 #@end-no-lib-strip@

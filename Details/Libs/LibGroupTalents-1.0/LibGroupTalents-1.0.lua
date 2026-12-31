@@ -1238,6 +1238,9 @@ do
 
 					elseif (class == "DEMONHUNTER") then
 						role = heavy == 2 and "tank" or heavy == 3 and "caster" or "melee"
+
+					elseif (class == "MONK") then
+						role = heavy == 1 and "tank" or heavy == 2 and "healer" or "melee"
 					end
 				end
 			end

@@ -589,6 +589,7 @@ do
 			["DRUID"] = true,
 			["DEATHKNIGHT"] = true,
 			["DEMONHUNTER"] = true,
+			["MONK"] = true,
 		}
 		_detalhes.classstring_to_classid = {
 			["WARRIOR"] = 1,
@@ -602,6 +603,7 @@ do
 			["WARLOCK"] = 9,
 			["DEMONHUNTER"] = 10,
 			["DRUID"] = 11,
+			["MONK"] = 12,
 		}
 		_detalhes.classid_to_classstring = {
 			[1] = "WARRIOR",
@@ -615,6 +617,7 @@ do
 			[9] = "WARLOCK",
 			[10] = "DEMONHUNTER",
 			[11] = "DRUID",
+			[12] = "MONK",
 		}
 
 		_detalhes.segmentos = {
