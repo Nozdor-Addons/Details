@@ -74,6 +74,7 @@ local specIDs = {
 	["HUNTER"] = {253, 254, 255},
 	["SHAMAN"] = {262, 263, 264},
 	["DEMONHUNTER"] = {504, 505, 506},
+	["MONK"] = {507, 508, 509},
 }
 
 local function GetFeralSubSpec(unit)
@@ -3278,6 +3279,7 @@ end
 
 local specs_per_class = {
 	["DEMONHUNTER"] = {504, 505, 506},
+	["MONK"] = {507, 508, 509},
 	["DEATHKNIGHT"] = {250, 251, 252},
 	["WARRIOR"] = {71, 72, 73},
 	["MAGE"] = {62, 63, 64},
@@ -3288,7 +3290,6 @@ local specs_per_class = {
 	["PRIEST"] = {256, 257, 258},
 	["WARLOCK"] = {265, 266, 267},
 	["PALADIN"] = {65, 66, 70},
-	-- ["MONK"] = {268, 269, 270},
 }
 
 function DF:GetClassSpecIDs (class)
@@ -3377,7 +3378,7 @@ DF.ClassFileNameToIndex = {
 	["DEMONHUNTER"] = 10,
 	["SHAMAN"] = 7,
 	["DRUID"] = 11,
-	-- ["MONK"] = 10,
+	["MONK"] = 12,
 	["PALADIN"] = 2,
 }
 DF.ClassCache = {}
@@ -3618,11 +3619,11 @@ DF.ClassSpecs = {
 		[66] = true,
 		[70] = true,
 	},
-	-- ["MONK"] = {
-	-- 	[268] = true,
-	-- 	[269] = true,
-	-- 	[270] = true,
-	-- },
+	["MONK"] = {
+		[507] = true,
+		[508] = true,
+		[509] = true,
+	},
 }
 
 DF.SpecListByClass = {
@@ -3682,11 +3683,11 @@ DF.SpecListByClass = {
 		66,
 		70,
 	},
-	-- ["MONK"] = {
-	-- 	268,
-	-- 	269,
-	-- 	270,
-	-- },
+	["MONK"] = {
+		507,
+		508,
+		509,
+	},
 }
 
 --given a class and a  specId, return if the specId is a spec from the class passed

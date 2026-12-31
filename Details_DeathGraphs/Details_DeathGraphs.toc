@@ -5,6 +5,7 @@
 ## RequiredDeps: Details
 ## OptionalDeps: Ace3
 ## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 ## SavedVariablesPerCharacter: DeathGraphsDBDeaths, DeathGraphsDBEndurance, DeathGraphsDBCurrent, DeathGraphsDBGraph
 
 locales\enUS.lua

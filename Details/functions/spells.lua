@@ -297,6 +297,24 @@ do
 		[6343] = 73, -- Thunder Clap
 		--[71] = 73, -- Defensive Stance --removed from the game
 
+		-- Brewmaster Monk:
+		[121253] = 507, -- Keg Smash
+		[115181] = 507, -- Breath of Fire
+		[325153] = 507, -- Exploding Keg
+
+		-- Mistweaver Monk:
+		[116694] = 508, -- Vivify
+		[124682] = 508, -- Enveloping Mist
+		[115151] = 508, -- Renewing Mist
+		[116849] = 508, -- Life Cocoon
+		[378500] = 508, -- Revival
+
+		-- Windwalker Monk:
+		[113656] = 509, -- Fists of Fury
+		[152175] = 509, -- Whirling Dragon Punch
+		[137639] = 509, -- Storm, Earth, and Fire
+		[392983] = 509, -- Strike of the Windlord
+
 		-- Havoc Demon Hunter:
 		[198013] = 504, -- Eye Beam
 		[258860] = 504, -- Essence Break
@@ -362,6 +380,10 @@ do
 		[504] = "DEMONHUNTER", -- Havoc Demon Hunter
 		[505] = "DEMONHUNTER", -- Vengeance Demon Hunter
 		[506] = "DEMONHUNTER", -- Devourer Demon Hunter
+
+		[507] = "MONK", -- Brewmaster Monk
+		[508] = "MONK", -- Mistweaver Monk
+		[509] = "MONK", -- Windwalker Monk
 	}
 
 	_detalhes.ClassSpellList = {
@@ -878,7 +900,8 @@ do
 		[258925]	= "DEMONHUNTER", -- Fel Barrage
 		[258860]	= "DEMONHUNTER", -- Essence Break
 		[370965]	= "DEMONHUNTER", -- The Hunt
-		[191427]	= "DEMONHUNTER", -- Metamorphosis
+		[371099]	= "DEMONHUNTER", -- Metamorphosis
+		[373010]	= "DEMONHUNTER", -- Metamorphosis
 		[183752]	= "DEMONHUNTER", -- Disrupt
 		[217832]	= "DEMONHUNTER", -- Imprison
 		[179057]	= "DEMONHUNTER", -- Chaos Nova
@@ -900,6 +923,63 @@ do
 		[371719]	= "DEMONHUNTER", -- Collapsing Star
 		[371700]	= "DEMONHUNTER", -- Void Nova
 		[371718]	= "DEMONHUNTER", -- Void Chains
+
+		[100780]	= "MONK", -- Tiger Palm
+		[100784]	= "MONK", -- Blackout Kick
+		[107428]	= "MONK", -- Rising Sun Kick
+		[113656]	= "MONK", -- Fists of Fury
+		[101546]	= "MONK", -- Spinning Crane Kick
+		[116847]	= "MONK", -- Rushing Jade Wind
+		[117952]	= "MONK", -- Crackling Jade Lightning
+		[322109]	= "MONK", -- Touch of Death
+		[152175]	= "MONK", -- Whirling Dragon Punch
+		[101545]	= "MONK", -- Flying Serpent Kick
+		[392983]	= "MONK", -- Strike of the Windlord
+		[121253]	= "MONK", -- Keg Smash
+		[115181]	= "MONK", -- Breath of Fire
+		[325153]	= "MONK", -- Exploding Keg
+		[386276]	= "MONK", -- Bonedust Brew
+		[388193]	= "MONK", -- Jadefire Stomp
+		[116670]	= "MONK", -- Vivify
+		[116694]	= "MONK", -- Vivify
+		[115175]	= "MONK", -- Soothing Mist
+		[124682]	= "MONK", -- Enveloping Mist
+		[115151]	= "MONK", -- Renewing Mist
+		[378500]	= "MONK", -- Revival
+		[115098]	= "MONK", -- Chi Wave
+		[322101]	= "MONK", -- Expel Harm
+		[399491]	= "MONK", -- Sheilun's Gift
+		[115078]	= "MONK", -- Paralysis
+		[119381]	= "MONK", -- Leg Sweep
+		[116095]	= "MONK", -- Disable
+		[116705]	= "MONK", -- Spear Hand Strike
+		[233759]	= "MONK", -- Grapple Weapon
+		[115203]	= "MONK", -- Fortifying Brew
+		[122278]	= "MONK", -- Dampen Harm
+		[115176]	= "MONK", -- Zen Meditation
+		[122783]	= "MONK", -- Diffuse Magic
+		[122470]	= "MONK", -- Touch of Karma
+		[116849]	= "MONK", -- Life Cocoon
+		[115295]	= "MONK", -- Guard
+		[115308]	= "MONK", -- Ironskin Brew
+		[132578]	= "MONK", -- Invoke Niuzao
+		[123904]	= "MONK", -- Invoke Xuen
+		[322118]	= "MONK", -- Invoke Yu'lon
+		[325197]	= "MONK", -- Invoke Chi-Ji
+		[137639]	= "MONK", -- Storm, Earth, and Fire
+		[152173]	= "MONK", -- Serenity
+		[115546]	= "MONK", -- Provoke
+		[109132]	= "MONK", -- Roll
+		[101643]	= "MONK", -- Transcendence
+		[119996]	= "MONK", -- Transcendence: Transfer
+		[116841]	= "MONK", -- Tiger's Lust
+		[115450]	= "MONK", -- Detox
+		[115178]	= "MONK", -- Resuscitate
+		[116844]	= "MONK", -- Ring of Peace
+		[116680]	= "MONK", -- Thunder Focus Tea
+		[115294]	= "MONK", -- Mana Tea
+		[115288]	= "MONK", -- Energizing Elixir
+		[119582]	= "MONK", -- Purifying Brew
 	}
 
 	_detalhes.HardCrowdControlSpells = {
@@ -1017,6 +1097,13 @@ do
 		[207684]	= true, -- Sigil of Misery
 		[371700]	= true, -- Void Nova
 		[371718]	= true, -- Void Chains
+
+		--monk
+		[115078]	= true, -- Paralysis
+		[119381]	= true, -- Leg Sweep
+		[116095]	= true, -- Disable
+		[116705]	= true, -- Spear Hand Strike
+		[233759]	= true, -- Grapple Weapon
 	}
 	_detalhes.MageFireWardSpells = {
 		[543] = 30 , -- Fire Ward (Mage) Rank 1
@@ -1196,6 +1283,9 @@ do
 		[47753] = 12, -- Divine Aegis (Priest) Rank 3 ------ true
 		-- [54704] = 12, -- Divine Aegis (Priest) Rank 1
 		[47788] = 10, -- Guardian Spirit  (Priest) (50 nominal absorb, this may not show in the CL)
+		-- Monk
+		[116849] = 12, -- Life Cocoon
+		[115295] = 30, -- Guard
 		-- Warlock
 		[7812] = 30, -- Sacrifice (warlock) Rank 1
 		[19438] = 30,
@@ -1344,6 +1434,14 @@ do
 
 --		["DEMONHUNTER"] = {},
 		[196718]	= {120, 8, 0}, -- Darkness
+
+--		["MONK"] = {},
+		[115203]	= {240, 15, 1}, -- Fortifying Brew
+		[122278]	= {120, 10, 1}, -- Dampen Harm
+		[115176]	= {180, 5, 1}, -- Zen Meditation
+		[122783]	= {90, 6, 1}, -- Diffuse Magic
+		[122470]	= {90, 10, 1}, -- Touch of Karma
+		[116849]	= {120, 12, 0}, -- Life Cocoon
 	}
 
 	--> spellid = {cooldown, duration}
@@ -1406,6 +1504,15 @@ do
 		-- Demon Hunter
 		[198589] = {60, 10}, -- Blur
 		["DEMONHUNTER"] = {198589, 196718},
+
+		-- Monk
+		[115203] = {240, 15}, -- Fortifying Brew
+		[122278] = {120, 10}, -- Dampen Harm
+		[115176] = {180, 5}, -- Zen Meditation
+		[122783] = {90, 6}, -- Diffuse Magic
+		[122470] = {90, 10}, -- Touch of Karma
+		[116849] = {120, 12}, -- Life Cocoon
+		["MONK"] = {115203, 122278, 115176, 122783, 122470, 116849},
 	}
 
 	_detalhes.HarmfulSpells = {
@@ -1745,6 +1852,29 @@ do
 		[371719]	=	true, -- Collapsing Star
 		[371700]	=	true, -- Void Nova
 		[371718]	=	true, -- Void Chains
+
+		--monk
+		[100780]	=	true, -- Tiger Palm
+		[100784]	=	true, -- Blackout Kick
+		[107428]	=	true, -- Rising Sun Kick
+		[113656]	=	true, -- Fists of Fury
+		[101546]	=	true, -- Spinning Crane Kick
+		[116847]	=	true, -- Rushing Jade Wind
+		[117952]	=	true, -- Crackling Jade Lightning
+		[322109]	=	true, -- Touch of Death
+		[152175]	=	true, -- Whirling Dragon Punch
+		[101545]	=	true, -- Flying Serpent Kick
+		[392983]	=	true, -- Strike of the Windlord
+		[121253]	=	true, -- Keg Smash
+		[115181]	=	true, -- Breath of Fire
+		[325153]	=	true, -- Exploding Keg
+		[386276]	=	true, -- Bonedust Brew
+		[388193]	=	true, -- Jadefire Stomp
+		[115078]	=	true, -- Paralysis
+		[119381]	=	true, -- Leg Sweep
+		[116095]	=	true, -- Disable
+		[116705]	=	true, -- Spear Hand Strike
+		[233759]	=	true, -- Grapple Weapon
 	}
 
 	_detalhes.MiscClassSpells = {
@@ -1960,6 +2090,20 @@ do
 		[198793]	=	true, -- Vengeful Retreat
 		[371708]	=	true, -- Shift
 		[183752]	=	true, -- Disrupt
+
+		--monk
+		[115546]	=	true, -- Provoke
+		[109132]	=	true, -- Roll
+		[101643]	=	true, -- Transcendence
+		[119996]	=	true, -- Transcendence: Transfer
+		[116841]	=	true, -- Tiger's Lust
+		[115450]	=	true, -- Detox
+		[115178]	=	true, -- Resuscitate
+		[116844]	=	true, -- Ring of Peace
+		[116680]	=	true, -- Thunder Focus Tea
+		[115294]	=	true, -- Mana Tea
+		[115288]	=	true, -- Energizing Elixir
+		[119582]	=	true, -- Purifying Brew
 	}
 
 	_detalhes.DualSideSpells = {
@@ -2043,10 +2187,19 @@ do
 		-- [7386]	=	true, -- sunder
 
 		--demon hunter
-		[191427]	=	true, -- Metamorphosis
+		[371099]	=	true, -- Metamorphosis
+		[373010]	=	true, -- Metamorphosis
 		[371710]	=	true, -- Void Metamorphosis
 		[370965]	=	true, -- The Hunt
 		[371705]	=	true, -- The Hunt
+
+		--monk
+		[132578]	=	true, -- Invoke Niuzao
+		[123904]	=	true, -- Invoke Xuen
+		[322118]	=	true, -- Invoke Yu'lon
+		[325197]	=	true, -- Invoke Chi-Ji
+		[137639]	=	true, -- Storm, Earth, and Fire
+		[152173]	=	true, -- Serenity
 	}
 
 	_detalhes.HelpfulSpells = {
@@ -2216,6 +2369,25 @@ do
 		[371749]	=	true, -- Reverse Magic
 		[371125]	=	true, -- Soul Pact
 		[371750]	=	true, -- Void Pact
+
+		--monk
+		[116670]	=	true, -- Vivify
+		[116694]	=	true, -- Vivify
+		[115175]	=	true, -- Soothing Mist
+		[124682]	=	true, -- Enveloping Mist
+		[115151]	=	true, -- Renewing Mist
+		[378500]	=	true, -- Revival
+		[115098]	=	true, -- Chi Wave
+		[322101]	=	true, -- Expel Harm
+		[399491]	=	true, -- Sheilun's Gift
+		[115203]	=	true, -- Fortifying Brew
+		[122278]	=	true, -- Dampen Harm
+		[115176]	=	true, -- Zen Meditation
+		[122783]	=	true, -- Diffuse Magic
+		[122470]	=	true, -- Touch of Karma
+		[116849]	=	true, -- Life Cocoon
+		[115295]	=	true, -- Guard
+		[115308]	=	true, -- Ironskin Brew
 	}
 
 

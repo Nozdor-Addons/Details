@@ -62,7 +62,7 @@
 --     Returns an array with the set of unit ids for the current group.
 --]]
 
-local MAJOR, MINOR = "LibGroupInSpecT-1.1", 90
+local MAJOR, MINOR = "LibGroupInSpecT-1.1", 91
 
 if not LibStub then error(MAJOR.." requires LibStub") end
 local lib = LibStub:NewLibrary (MAJOR, MINOR)
@@ -220,6 +220,10 @@ local global_spec_id_roles_detailed = {
 	[504] = "melee", -- Havoc
 	[505] = "tank", -- Vengeance
 	[506] = "ranged", -- Devourer
+	-- Monk
+	[507] = "tank", -- Brewmaster
+	[508] = "healer", -- Mistweaver
+	[509] = "melee", -- Windwalker
 }
 
 local class_fixed_roles = {
@@ -350,6 +354,7 @@ local specIDs = {
 	["HUNTER"] = {253, 254, 255},
 	["SHAMAN"] = {262, 263, 264},
 	["DEMONHUNTER"] = {504, 505, 506},
+	["MONK"] = {507, 508, 509},
 }
 
 function lib:CacheGameData ()

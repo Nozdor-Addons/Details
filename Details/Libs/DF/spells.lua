@@ -282,7 +282,7 @@ DF.CooldownsBySpec = {
 	--DEMONHUNTER
 		--havoc
 		[504] = {
-			[191427] = 1, --Metamorphosis
+			[371099] = 1, --Metamorphosis
 			[370965] = 1, --The Hunt
 			[198589] = 2, --Blur
 			[196718] = 4, --Darkness
@@ -291,7 +291,7 @@ DF.CooldownsBySpec = {
 		},
 		--vengeance
 		[505] = {
-			[191427] = 1, --Metamorphosis
+			[373010] = 1, --Metamorphosis
 			[198589] = 2, --Blur
 			[196718] = 4, --Darkness
 			[179057] = 5, --Chaos Nova
@@ -306,6 +306,45 @@ DF.CooldownsBySpec = {
 			[196718] = 4, --Darkness
 			[371700] = 5, --Void Nova
 			[217832] = 5, --Imprison
+		},
+
+	--MONK
+		--brewmaster
+		[507] = {
+			[132578] = 1, --Invoke Niuzao
+			[115203] = 2, --Fortifying Brew
+			[122278] = 2, --Dampen Harm
+			[115176] = 2, --Zen Meditation
+			[122783] = 2, --Diffuse Magic
+			[115078] = 5, --Paralysis
+			[119381] = 5, --Leg Sweep
+			[116844] = 5, --Ring of Peace
+		},
+		--mistweaver
+		[508] = {
+			[322118] = 1, --Invoke Yu'lon
+			[325197] = 1, --Invoke Chi-Ji
+			[115203] = 2, --Fortifying Brew
+			[122278] = 2, --Dampen Harm
+			[122783] = 2, --Diffuse Magic
+			[116849] = 3, --Life Cocoon
+			[378500] = 4, --Revival
+			[115078] = 5, --Paralysis
+			[119381] = 5, --Leg Sweep
+			[116844] = 5, --Ring of Peace
+		},
+		--windwalker
+		[509] = {
+			[123904] = 1, --Invoke Xuen
+			[137639] = 1, --Storm, Earth, and Fire
+			[152173] = 1, --Serenity
+			[122470] = 2, --Touch of Karma
+			[115203] = 2, --Fortifying Brew
+			[122278] = 2, --Dampen Harm
+			[122783] = 2, --Diffuse Magic
+			[115078] = 5, --Paralysis
+			[119381] = 5, --Leg Sweep
+			[116844] = 5, --Ring of Peace
 		},
 }
 
@@ -391,10 +430,29 @@ DF.CooldownsInfo = {
 	[51713] = {cooldown = 60, duration = 6, talent = 51713, charges = 1, class = "ROGUE", type = 1},  --Shadow Dance (talent)
 
 	--> demon hunter
-	[191427] = {cooldown = 120, duration = 24, talent = false, charges = 1, class = "DEMONHUNTER", type = 1},  --Metamorphosis
+	[371099] = {cooldown = 120, duration = 24, talent = false, charges = 1, class = "DEMONHUNTER", type = 1},  --Metamorphosis
+	[373010] = {cooldown = 200, duration = 15, talent = false, charges = 1, class = "DEMONHUNTER", type = 2},  --Metamorphosis (Vengeance)
 	[371710] = {cooldown = 120, duration = 24, talent = false, charges = 1, class = "DEMONHUNTER", type = 1},  --Void Metamorphosis
 	[198589] = {cooldown = 60, duration = 10, talent = false, charges = 1, class = "DEMONHUNTER", type = 2},  --Blur
 	[196718] = {cooldown = 120, duration = 8, talent = false, charges = 1, class = "DEMONHUNTER", type = 4},  --Darkness
+
+	--> monk
+	[132578] = {cooldown = 180, duration = 25, talent = false, charges = 1, class = "MONK", type = 1},  --Invoke Niuzao
+	[322118] = {cooldown = 180, duration = 25, talent = false, charges = 1, class = "MONK", type = 1},  --Invoke Yu'lon
+	[325197] = {cooldown = 180, duration = 25, talent = false, charges = 1, class = "MONK", type = 1},  --Invoke Chi-Ji
+	[123904] = {cooldown = 120, duration = 20, talent = false, charges = 1, class = "MONK", type = 1},  --Invoke Xuen
+	[137639] = {cooldown = 90, duration = 15, talent = false, charges = 1, class = "MONK", type = 1},  --Storm, Earth, and Fire
+	[152173] = {cooldown = 120, duration = 12, talent = false, charges = 1, class = "MONK", type = 1},  --Serenity
+	[115203] = {cooldown = 240, duration = 15, talent = false, charges = 1, class = "MONK", type = 2},  --Fortifying Brew
+	[122278] = {cooldown = 120, duration = 10, talent = false, charges = 1, class = "MONK", type = 2},  --Dampen Harm
+	[115176] = {cooldown = 180, duration = 5, talent = false, charges = 1, class = "MONK", type = 2},  --Zen Meditation
+	[122783] = {cooldown = 90, duration = 6, talent = false, charges = 1, class = "MONK", type = 2},  --Diffuse Magic
+	[122470] = {cooldown = 90, duration = 10, talent = false, charges = 1, class = "MONK", type = 2},  --Touch of Karma
+	[116849] = {cooldown = 120, duration = 12, talent = false, charges = 1, class = "MONK", type = 3},  --Life Cocoon
+	[378500] = {cooldown = 90, duration = 0, talent = false, charges = 1, class = "MONK", type = 4},  --Revival
+	[115078] = {cooldown = 60, duration = 60, talent = false, charges = 1, class = "MONK", type = 5},  --Paralysis
+	[119381] = {cooldown = 60, duration = 3, talent = false, charges = 1, class = "MONK", type = 5},  --Leg Sweep
+	[116844] = {cooldown = 45, duration = 5, talent = false, charges = 1, class = "MONK", type = 5},  --Ring of Peace
 }
 
 -- {cooldown = , duration = , talent = false, charges = 1}
@@ -457,6 +515,10 @@ DF.CrowdControlSpells = {
 	[207684] = "DEMONHUNTER", --Sigil of Misery
 	[371700] = "DEMONHUNTER", --Void Nova
 	[371718] = "DEMONHUNTER", --Void Chains
+
+	[115078] = "MONK", --Paralysis
+	[119381] = "MONK", --Leg Sweep
+	[116095] = "MONK", --Disable
 }
 
 DF.SpecIds = {
@@ -504,6 +566,10 @@ DF.SpecIds = {
 	[504] = "DEMONHUNTER",
 	[505] = "DEMONHUNTER",
 	[506] = "DEMONHUNTER",
+
+	[507] = "MONK",
+	[508] = "MONK",
+	[509] = "MONK",
 }
 
 DF.CooldownToClass = {}
@@ -733,6 +799,10 @@ DF.SpellRangeCheckListBySpec = {
 	[504] = 204157, --> demon hunter havoc - Throw Glaive
 	[505] = 204157, --> demon hunter vengeance - Throw Glaive
 	[506] = 371706, --> demon hunter devourer - Consume
+
+	[507] = 115546, --> monk brewmaster - Provoke (30 yards)
+	[508] = 117952, --> monk mistweaver - Crackling Jade Lightning (30 yards)
+	[509] = 117952, --> monk windwalker - Crackling Jade Lightning (30 yards)
 }
 
 

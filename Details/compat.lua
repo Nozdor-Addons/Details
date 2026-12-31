@@ -148,6 +148,9 @@ RAID_CLASS_COLORS.DEATHKNIGHT.colorStr = "ffc41f3b"
 if RAID_CLASS_COLORS.DEMONHUNTER then
 	RAID_CLASS_COLORS.DEMONHUNTER.colorStr = "ffa330c9"
 end
+if RAID_CLASS_COLORS.MONK then
+	RAID_CLASS_COLORS.MONK.colorStr = "ff00ff96"
+end
 
 -- START_TIMER event
 local timerTypes = {

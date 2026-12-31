@@ -2474,6 +2474,11 @@ if (NEEDTODO) then
 		[504] = "DAMAGER", --HAVOC
 		[505] = "TANK", --VENGEANCE
 		[506] = "DAMAGER", --DEVOURER
+
+		--MONK
+		[507] = "TANK", --BREWMASTER
+		[508] = "HEALER", --MISTWEAVER
+		[509] = "DAMAGER", --WINDWALKER
 	}
 
 	function _detalhes:GetRoleFromSpec (specId, unitGUID)
@@ -2537,6 +2542,9 @@ if (NEEDTODO) then
 		[504] = true,
 		[505] = true,
 		[506] = true,
+		[507] = true,
+		[508] = true,
+		[509] = true,
 	}
 
 	Details.textureToSpec = {
@@ -2585,6 +2593,10 @@ if (NEEDTODO) then
 		DemonHunterHavoc = 504,
 		DemonHunterVengeance = 505,
 		DemonHunterDevourer = 506,
+
+		MonkBrewmaster = 507,
+		MonkMistweaver = 508,
+		MonkWindwalker = 509,
 	}
 
 
@@ -2629,6 +2641,10 @@ if (NEEDTODO) then
 		[504] = "DemonHunterHavoc",
 		[505] = "DemonHunterVengeance",
 		[506] = "DemonHunterDevourer",
+
+		[507] = "MonkBrewmaster",
+		[508] = "MonkMistweaver",
+		[509] = "MonkWindwalker",
 	}
 
 	function Details.IsValidSpecId (specId)

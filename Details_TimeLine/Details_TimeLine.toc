@@ -5,6 +5,8 @@
 ## RequiredDeps: Details
 ## OptionalDeps: Ace3
 ## SavedVariablesPerCharacter: DetailsTimeLineDB
+## X-Nozdor-DemonHunter: 1
+## X-Nozdor-Monk: 1
 
 locales\enUS.lua
 locales\deDE.lua
